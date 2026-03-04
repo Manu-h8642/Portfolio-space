@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 226 50% 7%; /* #0b0f19 */
+    --foreground: 210 40% 98%;
+
+    --card: 226 40% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 226 50% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 271 76% 53%; /* #8A2BE2 Neon Purple */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 184 100% 50%; /* #00f3ff Cyan */
+    --secondary-foreground: 226 50% 7%;
+
+    --muted: 226 30% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 271 76% 53%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 226 30% 20%;
+    --input: 226 30% 20%;
+    --ring: 271 76% 53%;
+
+    --radius: 0.75rem;
+
+    --font-sans: 'Inter', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+  
+  .glass-panel-hover {
+    @apply hover:bg-white/[0.06] hover:border-white/20 transition-all duration-300;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+  }
+  
+  .text-glow-cyan {
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+  }
+
+  .box-glow {
+    box-shadow: 0 0 30px -10px rgba(138, 43, 226, 0.5);
+  }
+  
+  .box-glow-cyan {
+    box-shadow: 0 0 30px -10px rgba(0, 243, 255, 0.5);
+  }
+  
+  /* Timeline glowing line animation */
+  .timeline-line {
+    background: linear-gradient(to bottom, transparent, hsl(var(--primary)), hsl(var(--secondary)), transparent);
+    background-size: 100% 200%;
+    animation: flow 3s linear infinite;
+  }
+
+  @keyframes flow {
+    0% { background-position: 0% -100%; }
+    100% { background-position: 0% 100%; }
+  }
+}
+
+/* Lenis recommended CSS */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
