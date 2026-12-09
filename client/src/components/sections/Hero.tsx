@@ -4,22 +4,13 @@ import { profile } from "@/data/profile";
 
 export function Hero() {
   return (
-    <section className="h-screen flex flex-col items-center justify-center relative z-10 px-4 pt-20">
+    <section className="min-h-screen flex flex-col items-center relative z-10 px-4 pt-20 pb-8">
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-        className="text-center"
+        className="flex-1 flex flex-col justify-center text-center"
       >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
-          className="inline-block mb-4 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md text-primary font-medium text-sm uppercase tracking-wider"
-        >
-          {profile.title} · {profile.subtitle}
-        </motion.div>
-
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 font-display">
           <span className="block text-white">Hi, I'm</span>
           <span className="block bg-clip-text text-transparent bg-gradient-to-r from-primary via-[#b66dff] to-secondary text-glow pb-2">
@@ -65,9 +56,9 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 mt-6"
+        className="flex flex-col items-center gap-2 mt-12"
       >
-        <span className="text-xs text-muted-foreground uppercase tracking-widest mt-6">Scroll to explore</span>
+        <span className="text-xs text-muted-foreground uppercase tracking-widest">Scroll to explore</span>
         <div className="w-[1px] h-16 bg-gradient-to-b from-primary to-transparent" />
       </motion.div>
     </section>
