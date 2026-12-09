@@ -51,7 +51,7 @@ export default function Home() {
           <Contact />
           
           <footer className="py-8 text-center text-white/30 text-sm font-light">
-             © {new Date().getFullYear()} Nexus Dev. Built with React Three Fiber.
+             © {new Date().getFullYear()} Manu H. Built with React Three Fiber.
           </footer>
         </main>
       </div>
